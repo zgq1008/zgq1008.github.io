@@ -9,6 +9,18 @@ async function getRawSortedPosts() {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
 
+	const defaultSeriesCoverByCategory: Record<string, string> = {
+		flutter: "/covers/flutter-series.svg",
+	};
+
+	allBlogPosts.forEach((post) => {
+		const categoryKey = post.data.category?.trim().toLowerCase();
+		const hasImage = Boolean(post.data.image && post.data.image.trim() !== "");
+		if (!hasImage && categoryKey && defaultSeriesCoverByCategory[categoryKey]) {
+			post.data.image = defaultSeriesCoverByCategory[categoryKey];
+		}
+	});
+
 	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = new Date(a.data.published);
 		const dateB = new Date(b.data.published);
