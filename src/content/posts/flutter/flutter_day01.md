@@ -233,7 +233,7 @@ Container(
 Container(
   color: Colors.grey.shade300,
   child: Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),//横向和纵向
     child: Container(
       color: Colors.blue,
       child: const Text(
